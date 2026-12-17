@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How a Supply Chain Works | Leah Ford</title>
+  <link rel="stylesheet" href="css/scratch.css">
+</head>
+<body>
+
+  <div id="topbar">
+    <span class="site-name">LEAH FORD</span>
+    <nav>
+      <a href="index.html">My résumé</a>
+      <a href="app.html">Web app: Sourca Match</a>
+    </nav>
+  </div>
+
+  <div id="banner">
+    <h1 id="top">From Raw Material to Your Doorstep</h1>
+    <p>Why I'm fascinated by supply chains: the hidden journey behind almost everything you own, and why finding the right supplier is so hard.</p>
+  </div>
+
+  <div id="layout">
+
+    <div id="sidebar">
+      <h3>On this page</h3>
+      <ul>
+        <li><a href="#what">What is a supply chain?</a></li>
+        <li><a href="#stages">The five stages</a></li>
+        <li><a href="#video">Watch: SCM explained</a></li>
+        <li><a href="#data">Explore the data</a></li>
+        <li><a href="#app">Try my web app</a></li>
+      </ul>
+    </div>
+
+    <div id="main">
+
+      <div class="card" id="what">
+        <h2>What is a supply chain?</h2>
+        <div class="split">
+          <div>
+            <p>A supply chain is every company, truck, warehouse and decision it takes to turn raw materials into a product in a customer's hands. A bottle of lotion might start as shea nuts in Ghana, become an ingredient at a supplier, get mixed and filled at a manufacturer, and ship through a distributor before it reaches a store shelf.</p>
+            <p>I got hooked on this while working at a pet treat manufacturer, where one missing ingredient or late shipment could stop an entire production line.</p>
+          </div>
+          <div>
+            <img src="images/container-ship.svg" alt="Illustration of a container ship loaded with shipping containers">
+            <p class="caption">Container ships carry most of the world's traded goods.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="stages">
+        <h2>The five stages of a supply chain</h2>
+        <img src="images/supply-chain-flow.svg" alt="Diagram of raw materials flowing to supplier, manufacturer, distributor and customer">
+        <p class="caption">A simplified view of how products move.</p>
+
+        <ol class="stages">
+          <li>Plan
+            <ul>
+              <li>Forecast how much customers will buy</li>
+              <li>Decide how much inventory to keep on hand</li>
+            </ul>
+          </li>
+          <li>Source
+            <ul>
+              <li>Find suppliers that meet quality, price and certification needs</li>
+              <li>Negotiate contracts and minimum order quantities (MOQs)</li>
+              <li>Vet suppliers before committing (this is the step I'm working on with Sourca)</li>
+            </ul>
+          </li>
+          <li>Make
+            <ul>
+              <li>Turn materials into finished goods</li>
+              <li>Run quality checks on every batch</li>
+            </ul>
+          </li>
+          <li>Deliver
+            <ul>
+              <li>Warehouse, pick, pack and ship orders</li>
+              <li>Choose between ocean, air, rail and truck</li>
+            </ul>
+          </li>
+          <li>Return
+            <ul>
+              <li>Handle returns, recalls and recycling</li>
+            </ul>
+          </li>
+        </ol>
+
+        <p class="callout">Fun fact: the standard shipping container was invented in the 1950s, and it cut the cost of loading a ship so much that it helped create the global economy we have today.</p>
+        <a class="back-to-top" href="#top">&uarr; Back to top</a>
+      </div>
+
+      <div class="card" id="video">
+        <h2>Watch: What is supply chain management?</h2>
+        <p>This short video from BYU's Global Supply Chain Association (a club I'm in) explains the field better than I can in a paragraph.</p>
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/AwemFfdD6VI" title="What is Supply Chain Management? (BYU Global Supply Chain Association)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <a class="back-to-top" href="#top">&uarr; Back to top</a>
+      </div>
+
+      <div class="card" id="data">
+        <h2>Explore the data: where orders ship</h2>
+        <p>Every order on this map is a delivery someone had to plan, source, make and ship. Hover over a city or click a category to filter this interactive Tableau dashboard of a sample retailer's sales.</p>
+        <div class="tableau-frame">
+          <tableau-viz id="tableauViz"
+            src="https://public.tableau.com/views/Superstore_embedded_800x800/Overview"
+            toolbar="bottom" hide-tabs>
+          </tableau-viz>
+        </div>
+        <p class="caption">Interactive dashboard: "Superstore" sample data from Tableau Public.</p>
+        <a class="back-to-top" href="#top">&uarr; Back to top</a>
+      </div>
+
+      <div class="card" id="app">
+        <h2>Try my web app: Sourca Match</h2>
+        <p>The sourcing stage is where I think the biggest problem is. Small brands often can't tell which suppliers actually meet their requirements. I built a small app with AI that screens a set of demo suppliers against your must-haves and ranks the rest.</p>
+        <a class="button-link" href="app.html">Open Sourca Match &rarr;</a>
+        <a class="button-link" href="index.html">View my résumé</a>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="footer">
+    Made from scratch by Leah Ford · <a href="#top">Back to top</a> · <a href="index.html">My résumé</a>
+  </div>
+
+  <script type="module" src="https://public.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+</body>
+</html>

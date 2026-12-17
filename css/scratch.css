@@ -1,0 +1,258 @@
+/* scratch.css: written from scratch for scratch.html (no Bootstrap) */
+
+/* Page basics: custom background color, font family, font color */
+body {
+  margin: 0;
+  background-color: #F4EDE1;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #3B2A1E;
+  line-height: 1.65;
+  font-size: 18px;
+}
+
+h1, h2, h3 {
+  font-family: "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+  color: #5A3A26;
+  line-height: 1.15;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Keep on-page anchor targets from hiding under the sticky top bar */
+[id] {
+  scroll-margin-top: 80px;
+}
+
+a {
+  color: #8C4A22;
+}
+
+a:hover {
+  color: #3B2A1E;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Div 1: the top bar, positioned with flexbox and kept at the top */
+#topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 32px;
+  background-color: #3B2A1E;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+#topbar .site-name {
+  color: #F4EDE1;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+#topbar a {
+  color: #F1D9B5;
+  text-decoration: none;
+  margin-left: 22px;
+  font-size: 15px;
+}
+
+#topbar a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+/* Div 2: the title banner */
+#banner {
+  text-align: center;
+  padding: 70px 24px 50px;
+  background-color: #EAD9BF;
+  border-bottom: 4px double #B07A55;
+}
+
+#banner h1 {
+  font-size: 46px;
+  margin: 0 0 12px;
+}
+
+#banner p {
+  max-width: 640px;
+  margin: 0 auto;
+  font-style: italic;
+  color: #6B4A33;
+}
+
+/* Div 3: two-column layout (sidebar + main) positioned with CSS grid */
+#layout {
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 48px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+
+/* Div 4: sidebar table of contents that sticks while scrolling */
+#sidebar {
+  position: sticky;
+  top: 80px;
+  align-self: start;
+  background-color: #FFFDF8;
+  border: 1px solid #DCC8A8;
+  border-radius: 10px;
+  padding: 20px 22px;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 15px;
+}
+
+#sidebar h3 {
+  margin-top: 0;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #8C5A3C;
+}
+
+#sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#sidebar li {
+  margin-bottom: 10px;
+}
+
+/* Content cards */
+.card {
+  background-color: #FFFDF8;
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-bottom: 36px;
+  box-shadow: 0 2px 0 #DCC8A8;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 28px;
+}
+
+.caption {
+  font-size: 14px;
+  color: #8C5A3C;
+  font-style: italic;
+  text-align: center;
+  margin-top: 6px;
+}
+
+/* Side-by-side text and image */
+.split {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.split > div {
+  flex: 1;
+}
+
+/* Nested lists */
+ol.stages > li {
+  font-weight: bold;
+  color: #5A3A26;
+  margin-bottom: 14px;
+}
+
+ol.stages ul {
+  font-weight: normal;
+  color: #3B2A1E;
+  list-style-type: square;
+  margin-top: 6px;
+}
+
+/* Fun fact callout */
+.callout {
+  border-left: 5px solid #B07A55;
+  background-color: #F8EEDD;
+  padding: 14px 20px;
+  margin: 20px 0 0;
+  font-style: italic;
+}
+
+/* Responsive video wrapper (keeps the 16:9 shape) */
+.video-frame {
+  position: relative;
+  padding-top: 56.25%;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #3B2A1E;
+}
+
+.video-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.tableau-frame {
+  width: 100%;
+  min-height: 560px;
+  overflow-x: auto;
+}
+
+/* Buttons that link to the other pages */
+.button-link {
+  display: inline-block;
+  background-color: #8C4A22;
+  color: #FFFDF8;
+  padding: 12px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  margin: 6px 10px 6px 0;
+}
+
+.button-link:hover {
+  background-color: #3B2A1E;
+  color: #FFFFFF;
+}
+
+.back-to-top {
+  display: block;
+  text-align: right;
+  font-size: 15px;
+  margin-top: 16px;
+}
+
+#footer {
+  text-align: center;
+  padding: 30px;
+  background-color: #3B2A1E;
+  color: #EAD9BF;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 15px;
+}
+
+#footer a {
+  color: #F1D9B5;
+}
+
+/* Smaller screens: stack the columns */
+@media (max-width: 800px) {
+  #layout { grid-template-columns: 1fr; }
+  #sidebar { position: static; }
+  .split { flex-direction: column; }
+  #topbar { flex-direction: column; gap: 8px; }
+  #topbar a { margin: 0 10px; }
+  #banner h1 { font-size: 34px; }
+}

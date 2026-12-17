@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-label="Diagram: raw materials flow to a supplier, a manufacturer, a distributor, a retailer and finally the customer">
+  <rect width="900" height="260" rx="18" fill="#FFFDF8"/>
+  <g font-family="Georgia, serif" font-size="17" fill="#3B2A1E" text-anchor="middle">
+    <g>
+      <circle cx="90" cy="110" r="48" fill="#E4D3B8"/>
+      <path d="M68 126 l12-34 l12 20 l10-12 l14 26 z" fill="#8C5A3C"/>
+      <text x="90" y="190">Raw materials</text>
+    </g>
+    <g>
+      <circle cx="270" cy="110" r="48" fill="#E4D3B8"/>
+      <rect x="248" y="92" width="44" height="36" fill="#8C5A3C"/>
+      <rect x="258" y="80" width="24" height="12" fill="#B07A55"/>
+      <text x="270" y="190">Supplier</text>
+    </g>
+    <g>
+      <circle cx="450" cy="110" r="48" fill="#E4D3B8"/>
+      <path d="M422 132 v-30 l14 -10 v10 l14 -10 v10 l14 -10 v40 z" fill="#8C5A3C"/>
+      <rect x="470" y="80" width="8" height="30" fill="#8C5A3C"/>
+      <text x="450" y="190">Manufacturer</text>
+    </g>
+    <g>
+      <circle cx="630" cy="110" r="48" fill="#E4D3B8"/>
+      <rect x="600" y="98" width="42" height="26" fill="#8C5A3C"/>
+      <path d="M642 106 h14 l8 10 v8 h-22 z" fill="#B07A55"/>
+      <circle cx="612" cy="128" r="6" fill="#3B2A1E"/><circle cx="652" cy="128" r="6" fill="#3B2A1E"/>
+      <text x="630" y="190">Distributor</text>
+    </g>
+    <g>
+      <circle cx="810" cy="110" r="48" fill="#E4D3B8"/>
+      <circle cx="810" cy="98" r="12" fill="#8C5A3C"/>
+      <path d="M788 134 q22 -30 44 0 z" fill="#8C5A3C"/>
+      <text x="810" y="190">Customer</text>
+    </g>
+  </g>
+  <g stroke="#B07A55" stroke-width="4" fill="#B07A55">
+    <line x1="146" y1="110" x2="206" y2="110"/><path d="M206 102 l14 8 l-14 8 z"/>
+    <line x1="326" y1="110" x2="386" y2="110"/><path d="M386 102 l14 8 l-14 8 z"/>
+    <line x1="506" y1="110" x2="566" y2="110"/><path d="M566 102 l14 8 l-14 8 z"/>
+    <line x1="686" y1="110" x2="746" y2="110"/><path d="M746 102 l14 8 l-14 8 z"/>
+  </g>
+  <text x="450" y="236" font-family="Georgia, serif" font-size="14" font-style="italic" fill="#8C5A3C" text-anchor="middle">Products move right. Money and information move both ways.</text>
+</svg>

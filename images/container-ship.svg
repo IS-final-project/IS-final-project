@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-label="Illustration of a container ship at sea">
+  <rect width="600" height="340" fill="#F1E6D3"/>
+  <circle cx="480" cy="80" r="40" fill="#E8B98A"/>
+  <rect y="230" width="600" height="110" fill="#5E7C8A"/>
+  <path d="M0 250 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#86A2AE" stroke-width="4" fill="none"/>
+  <!-- hull -->
+  <path d="M70 200 h440 l-40 50 h-370 z" fill="#3B2A1E"/>
+  <rect x="440" y="140" width="50" height="60" fill="#FFFDF8"/>
+  <rect x="448" y="150" width="34" height="10" fill="#5E7C8A"/>
+  <!-- containers -->
+  <g stroke="#3B2A1E" stroke-width="2">
+    <rect x="100" y="170" width="60" height="30" fill="#B07A55"/>
+    <rect x="160" y="170" width="60" height="30" fill="#7E9A84"/>
+    <rect x="220" y="170" width="60" height="30" fill="#C9A24E"/>
+    <rect x="280" y="170" width="60" height="30" fill="#B07A55"/>
+    <rect x="340" y="170" width="60" height="30" fill="#5E7C8A"/>
+    <rect x="130" y="140" width="60" height="30" fill="#C9A24E"/>
+    <rect x="190" y="140" width="60" height="30" fill="#5E7C8A"/>
+    <rect x="250" y="140" width="60" height="30" fill="#7E9A84"/>
+    <rect x="310" y="140" width="60" height="30" fill="#B07A55"/>
+    <rect x="190" y="110" width="60" height="30" fill="#B07A55"/>
+    <rect x="250" y="110" width="60" height="30" fill="#C9A24E"/>
+  </g>
+</svg>

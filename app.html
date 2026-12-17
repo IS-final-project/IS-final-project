@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sourca Match | Supplier matching demo</title>
+<link rel="icon" href="images/sourca-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:#1C2620; --sage-900:#2E4034; --sage-700:#4F6B57; --sage-400:#7E9A84; --sage-100:#E7ECE6;
+    --cream:#F7F5F0; --line:#D9DFD7; --clay:#B8794F; --muted:#5B6B60;
+    --ok-bg:#E3EEE5; --ok:#2E5A3A; --flag-bg:#F6E9DD; --flag:#8A4F25; --ex-bg:#EEEDEA; --ex:#6B6862;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Mona Sans", system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--cream); color:var(--ink); line-height:1.5; }
+  a { color:var(--sage-900); }
+  button { font:inherit; cursor:pointer; }
+
+  header.top { display:flex; justify-content:space-between; align-items:center; padding:14px 28px; border-bottom:1px solid var(--line); background:rgba(247,245,240,.94); position:sticky; top:0; z-index:5; backdrop-filter:blur(6px); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.25rem; letter-spacing:-.04em; text-decoration:none; color:var(--ink); }
+  .brand img { width:28px; height:28px; }
+  .brand small { font-weight:500; font-size:.8rem; letter-spacing:0; color:var(--muted); border-left:1px solid var(--line); padding-left:10px; }
+  .top nav a { margin-left:20px; text-decoration:none; font-weight:500; font-size:.95rem; }
+  .top nav a:hover { color:var(--sage-700); text-decoration:underline; }
+
+  main { max-width:1080px; margin:0 auto; padding:40px 24px 80px; }
+  .intro { display:flex; justify-content:space-between; gap:24px; align-items:end; flex-wrap:wrap; margin-bottom:28px; }
+  .intro h1 { font-size:clamp(2rem,4vw,2.8rem); letter-spacing:-.03em; line-height:1.05; margin:0 0 8px; }
+  .intro p { margin:0; color:var(--muted); max-width:560px; }
+  .eyebrow { font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.12em; color:var(--sage-700); }
+  .demo-tag { font-size:.8rem; background:#fff; border:1px solid var(--line); padding:6px 12px; border-radius:99px; color:var(--muted); }
+
+  .panel { background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 24px 60px -40px rgba(28,38,32,.35); }
+
+  /* Wizard */
+  .progress { display:flex; gap:6px; padding:22px 28px 0; }
+  .progress span { flex:1; height:5px; border-radius:99px; background:var(--sage-100); transition:background .3s; }
+  .progress span.done { background:var(--sage-700); }
+  .step { display:none; padding:26px 28px 28px; animation:fade .35s ease; }
+  .step.active { display:block; }
+  @keyframes fade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .step h2 { margin:4px 0 6px; font-size:1.45rem; letter-spacing:-.02em; }
+  .step .hint { color:var(--muted); margin:0 0 20px; }
+
+  .options { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; }
+  .option { border:1.5px solid var(--line); border-radius:14px; padding:16px; background:#fff; text-align:left; transition:border-color .2s, background .2s, transform .15s; }
+  .option:hover { border-color:var(--sage-400); transform:translateY(-1px); }
+  .option.selected { border-color:var(--sage-900); background:#F3F6F2; }
+  .option strong { display:block; margin-bottom:2px; }
+  .option span { font-size:.88rem; color:var(--muted); }
+  .option .check { float:right; width:20px; height:20px; border-radius:6px; border:1.5px solid var(--line); display:grid; place-items:center; font-size:.75rem; color:#fff; }
+  .option.selected .check { background:var(--sage-900); border-color:var(--sage-900); }
+
+  .field-row { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  label.field { display:block; font-weight:600; margin-bottom:6px; }
+  .field-note { font-size:.85rem; color:var(--muted); }
+  input[type=number] { width:100%; padding:12px 14px; border:1.5px solid var(--line); border-radius:10px; font:inherit; font-size:1.05rem; }
+  input[type=number]:focus { outline:none; border-color:var(--sage-700); }
+  .range-out { font-weight:700; color:var(--sage-900); }
+  input[type=range] { width:100%; accent-color:var(--sage-900); }
+
+  .sliders { display:grid; gap:18px; }
+  .slider-row { display:grid; grid-template-columns:170px 1fr 70px; gap:14px; align-items:center; }
+  .slider-row .lvl { font-size:.85rem; color:var(--muted); text-align:right; }
+
+  .nav-btns { display:flex; justify-content:space-between; margin-top:26px; gap:10px; }
+  .btn { border-radius:10px; padding:11px 20px; font-weight:600; border:1px solid var(--sage-900); background:transparent; color:var(--sage-900); transition:background .2s, color .2s; }
+  .btn:hover { background:var(--sage-900); color:#fff; }
+  .btn.primary { background:var(--sage-900); color:#fff; }
+  .btn.primary:hover { background:var(--ink); }
+  .btn:disabled { opacity:.4; cursor:not-allowed; }
+  .btn.small { padding:6px 12px; font-size:.85rem; }
+
+  /* Scanning animation */
+  .scanning { padding:60px 28px; text-align:center; display:none; }
+  .scanning.active { display:block; }
+  .scan-list { max-width:380px; margin:18px auto 0; text-align:left; font-size:.95rem; color:var(--muted); }
+  .scan-list div { opacity:0; transition:opacity .3s; padding:4px 0; }
+  .scan-list div.show { opacity:1; }
+  .scan-list div.show::before { content:"✓ "; color:var(--sage-700); font-weight:700; }
+  .spinner { width:42px; height:42px; border:4px solid var(--sage-100); border-top-color:var(--sage-900); border-radius:50%; margin:0 auto; animation:spin .9s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+
+  /* Results */
+  #results { display:none; }
+  #results.active { display:block; animation:fade .4s ease; }
+  .summary { display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; align-items:center; padding:22px 28px; border-bottom:1px solid var(--line); }
+  .summary h2 { margin:0; font-size:1.35rem; }
+  .brief { font-size:.9rem; color:var(--muted); margin-top:2px; }
+  .counts { display:flex; gap:8px; flex-wrap:wrap; }
+  .tab { border:1px solid var(--line); background:#fff; border-radius:99px; padding:6px 14px; font-size:.88rem; font-weight:500; }
+  .tab.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+
+  .result { display:grid; grid-template-columns:44px 1fr auto; gap:16px; padding:20px 28px; border-bottom:1px solid var(--line); align-items:start; }
+  .result:last-child { border-bottom:0; }
+  .avatar { width:44px; height:44px; border-radius:11px; display:grid; place-items:center; color:#fff; font-weight:700; }
+  .result h3 { margin:0; font-size:1.05rem; }
+  .meta { font-size:.88rem; color:var(--muted); }
+  .status { font-size:.75rem; font-weight:600; padding:4px 10px; border-radius:99px; white-space:nowrap; }
+  .st-qualified { background:var(--ok-bg); color:var(--ok); }
+  .st-flagged { background:var(--flag-bg); color:var(--flag); }
+  .st-excluded { background:var(--ex-bg); color:var(--ex); }
+  .reason { font-size:.9rem; margin-top:8px; padding:8px 12px; border-radius:8px; }
+  .reason.flag { background:var(--flag-bg); color:var(--flag); }
+  .reason.ex { background:var(--ex-bg); color:var(--ex); }
+  .breakdown { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px; }
+  .bd label { font-size:.75rem; color:var(--muted); display:block; }
+  .bar { height:6px; background:var(--sage-100); border-radius:99px; overflow:hidden; margin-top:3px; }
+  .bar span { display:block; height:100%; background:var(--sage-700); border-radius:99px; width:0; transition:width .8s ease; }
+  .score { text-align:right; }
+  .score b { font-size:1.6rem; letter-spacing:-.03em; display:block; line-height:1; }
+  .score small { color:var(--muted); font-size:.75rem; }
+  .actions { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+  .star.on { background:var(--clay); border-color:var(--clay); color:#fff; }
+  .result.excluded h3 { color:var(--ex); }
+
+  .footer-bar { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:18px 28px; background:#FBFAF7; border-top:1px solid var(--line); border-radius:0 0 18px 18px; align-items:center; }
+
+  /* Shortlist / RFQ drawer */
+  .drawer { margin-top:24px; display:none; }
+  .drawer.active { display:block; animation:fade .3s ease; }
+  .drawer .inner { padding:24px 28px; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); }
+  th { font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  textarea { width:100%; min-height:220px; border:1.5px solid var(--line); border-radius:10px; padding:14px; font:inherit; font-size:.92rem; resize:vertical; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#fff; padding:10px 18px; border-radius:10px; opacity:0; transition:all .3s; pointer-events:none; }
+  .toast.show { opacity:1; transform:translateX(-50%); }
+
+  @media (max-width:720px) {
+    .field-row { grid-template-columns:1fr; }
+    .slider-row { grid-template-columns:1fr; gap:4px; }
+    .slider-row .lvl { text-align:left; }
+    .result { grid-template-columns:1fr; }
+    .score { text-align:left; }
+    .breakdown { grid-template-columns:repeat(2,1fr); }
+    .top nav a { margin-left:12px; font-size:.85rem; }
+    .brand small { display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="index.html"><img src="images/sourca-mark.svg" alt="">sourca <small>Match demo</small></a>
+  <nav>
+    <a href="scratch.html">Back to scratch page</a>
+    <a href="index.html">Résumé</a>
+  </nav>
+</header>
+
+<main>
+  <div class="intro">
+    <div>
+      <div class="eyebrow">Supplier matching, explained</div>
+      <h1>Sourca Match</h1>
+      <p>Answer four quick questions. Every demo supplier is screened against your must-haves, then the ones that pass are ranked by what matters most to you.</p>
+    </div>
+    <span class="demo-tag">Demo data · fictional suppliers</span>
+  </div>
+
+  <div class="panel" id="wizardPanel">
+    <div class="progress" id="progress"><span></span><span></span><span></span><span></span></div>
+
+    <!-- Step 1 -->
+    <section class="step active" data-step="0">
+      <div class="eyebrow">Step 1 of 4</div>
+      <h2>What are you sourcing?</h2>
+      <p class="hint">Pick the category that fits your product best.</p>
+      <div class="options" id="categoryOptions"></div>
+      <div class="nav-btns"><span></span><button class="btn primary" id="next0" disabled>Continue</button></div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="step" data-step="1">
+      <div class="eyebrow">Step 2 of 4</div>
+      <h2>How much, and how soon?</h2>
+      <p class="hint">Suppliers whose minimum order or lead time doesn't fit will be excluded, not hidden.</p>
+      <div class="field-row">
+        <div>
+          <label class="field" for="qty">Order quantity (units)</label>
+          <input type="number" id="qty" min="100" step="100" value="5000">
+          <div class="field-note">Compared against each supplier's minimum order quantity (MOQ).</div>
+        </div>
+        <div>
+          <label class="field" for="weeks">Need it within <span class="range-out" id="weeksOut">6</span> weeks</label>
+          <input type="range" id="weeks" min="1" max="12" value="6">
+          <div class="field-note">Compared against each supplier's typical lead time.</div>
+        </div>
+      </div>
+      <div class="nav-btns"><button class="btn" data-back>Back</button><button class="btn primary" data-next>Continue</button></div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="step" data-step="2">
+      <div class="eyebrow">Step 3 of 4</div>
+      <h2>What are your must-haves?</h2>
+      <p class="hint">These are pass/fail. A supplier that claims one without proof is flagged, not excluded.</p>
+      <div class="options" id="certOptions"></div>
+      <div class="nav-btns"><button class="btn" data-back>Back</button><button class="btn primary" data-next>Continue</button></div>
+    </section>
+
+    <!-- Step 4 -->
+    <section class="step" data-step="3">
+      <div class="eyebrow">Step 4 of 4</div>
+      <h2>What matters most?</h2>
+      <p class="hint">These weights decide the ranking among suppliers that pass your must-haves.</p>
+      <div class="sliders" id="sliders"></div>
+      <div class="nav-btns"><button class="btn" data-back>Back</button><button class="btn primary" id="runBtn">Find my matches</button></div>
+    </section>
+
+    <!-- Scanning -->
+    <section class="scanning" id="scanning">
+      <div class="spinner"></div>
+      <h2 style="margin:18px 0 0">Screening suppliers…</h2>
+      <div class="scan-list" id="scanList"></div>
+    </section>
+
+    <!-- Results -->
+    <section id="results">
+      <div class="summary">
+        <div>
+          <h2 id="resultsTitle">Your matches</h2>
+          <div class="brief" id="brief"></div>
+        </div>
+        <div class="counts" id="tabs"></div>
+      </div>
+      <div id="resultList"></div>
+      <div class="footer-bar">
+        <span class="meta" id="shortlistNote">Star suppliers to add them to your shortlist.</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap">
+          <button class="btn small" id="editBtn">Edit request</button>
+          <button class="btn small" id="compareBtn" disabled>Compare shortlist</button>
+          <button class="btn small primary" id="rfqBtn" disabled>Draft quote request</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Compare -->
+  <div class="panel drawer" id="compareDrawer">
+    <div class="inner">
+      <div class="eyebrow">Shortlist</div>
+      <h2 style="margin:4px 0 14px">Side-by-side comparison</h2>
+      <div style="overflow-x:auto"><table id="compareTable"></table></div>
+    </div>
+  </div>
+
+  <!-- RFQ -->
+  <div class="panel drawer" id="rfqDrawer">
+    <div class="inner">
+      <div class="eyebrow">Request for quote (RFQ)</div>
+      <h2 style="margin:4px 0 6px">Your draft, ready to send</h2>
+      <p class="meta" style="margin:0 0 12px">Built from your answers. Edit anything, then copy it.</p>
+      <textarea id="rfqText"></textarea>
+      <div class="nav-btns" style="justify-content:flex-end"><button class="btn primary" id="copyBtn">Copy to clipboard</button></div>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- Data (fictional demo suppliers) ---------- */
+const CATEGORIES = [
+  { id:"skincare", name:"Skincare & body care", note:"Lotions, serums, cleansers" },
+  { id:"food", name:"Food & snacks", note:"Bars, sauces, baked goods" },
+  { id:"supplements", name:"Supplements", note:"Capsules, powders, gummies" },
+  { id:"packaging", name:"Packaging", note:"Bottles, jars, pouches, boxes" }
+];
+
+const CERTS = [
+  { id:"organic", name:"Certified organic", note:"USDA Organic or equivalent" },
+  { id:"gmp", name:"GMP certified", note:"Good Manufacturing Practice" },
+  { id:"allergen", name:"Allergen-controlled facility", note:"Separate lines, tested" },
+  { id:"vegan", name:"Vegan & cruelty-free", note:"No animal testing or inputs" },
+  { id:"recyclable", name:"Recyclable packaging", note:"Post-consumer or recyclable" },
+  { id:"private", name:"Private label / custom formula", note:"Your brand, your spec" }
+];
+
+const PRIORITIES = [
+  { id:"price", name:"Lower price" },
+  { id:"speed", name:"Faster lead time" },
+  { id:"location", name:"Closer to you" },
+  { id:"green", name:"Sustainability" }
+];
+
+// cert values: "v" = verified, "c" = claimed but not yet verified
+const SUPPLIERS = [
+  { name:"Willowbrook Formulation", cat:"skincare", loc:"Boise, ID", miles:340, moq:2500, lead:2, price:3, green:4, color:"#4F6B57", certs:{organic:"v", gmp:"v", vegan:"v", private:"v"} },
+  { name:"Canyon Pure Labs", cat:"skincare", loc:"St. George, UT", miles:300, moq:1000, lead:4, price:2, green:3, color:"#B8794F", certs:{organic:"c", gmp:"v", vegan:"v", private:"v", recyclable:"v"} },
+  { name:"Northgate Holdings", cat:"skincare", loc:"Newark, NJ", miles:2150, moq:25000, lead:6, price:1, green:2, color:"#8C8A84", certs:{gmp:"v", private:"v"} },
+  { name:"Juniper & Salt Co.", cat:"skincare", loc:"Denver, CO", miles:480, moq:500, lead:7, price:4, green:5, color:"#6D8B74", certs:{organic:"v", vegan:"v", recyclable:"v", private:"v"} },
+  { name:"Halden Cosmetics", cat:"skincare", loc:"Phoenix, AZ", miles:650, moq:3000, lead:3, price:2, green:2, color:"#2E4034", certs:{gmp:"v", allergen:"c", private:"v"} },
+
+  { name:"Ridgeline Kitchens", cat:"food", loc:"Ogden, UT", miles:40, moq:2000, lead:3, price:3, green:3, color:"#4F6B57", certs:{gmp:"v", allergen:"v", private:"v"} },
+  { name:"Prairie Gold Foods", cat:"food", loc:"Omaha, NE", miles:900, moq:10000, lead:5, price:1, green:2, color:"#B8794F", certs:{organic:"v", gmp:"v", private:"v"} },
+  { name:"Little Fern Bakehouse", cat:"food", loc:"Portland, OR", miles:770, moq:800, lead:4, price:4, green:5, color:"#6D8B74", certs:{organic:"v", allergen:"c", vegan:"v", recyclable:"v", private:"v"} },
+  { name:"Copper Mesa Co-Packers", cat:"food", loc:"Albuquerque, NM", miles:600, moq:5000, lead:6, price:2, green:3, color:"#2E4034", certs:{gmp:"v", allergen:"v", recyclable:"c"} },
+
+  { name:"Summit Nutraceuticals", cat:"supplements", loc:"Salt Lake City, UT", miles:45, moq:5000, lead:5, price:2, green:3, color:"#4F6B57", certs:{gmp:"v", allergen:"v", vegan:"c", private:"v"} },
+  { name:"Bluebird Botanicals Lab", cat:"supplements", loc:"Reno, NV", miles:520, moq:1000, lead:3, price:4, green:4, color:"#B8794F", certs:{organic:"v", gmp:"v", vegan:"v", private:"v"} },
+  { name:"Ironwood Encapsulation", cat:"supplements", loc:"Dallas, TX", miles:1200, moq:50000, lead:8, price:1, green:2, color:"#8C8A84", certs:{gmp:"v", private:"v"} },
+
+  { name:"Greenfold Packaging", cat:"packaging", loc:"Spokane, WA", miles:700, moq:5000, lead:4, price:3, green:5, color:"#6D8B74", certs:{recyclable:"v", vegan:"v", private:"v"} },
+  { name:"Clearline Bottles", cat:"packaging", loc:"Las Vegas, NV", miles:420, moq:10000, lead:2, price:2, green:2, color:"#2E4034", certs:{recyclable:"c", private:"v"} },
+  { name:"Atlas Box & Carton", cat:"packaging", loc:"Chicago, IL", miles:1400, moq:2000, lead:5, price:2, green:4, color:"#B8794F", certs:{recyclable:"v", private:"v"} }
+];
+
+/* ---------- State ---------- */
+const state = { step:0, cat:null, qty:5000, weeks:6, certs:new Set(), weights:{price:3, speed:3, location:2, green:2}, filter:"all", shortlist:new Set(), results:[] };
+const $ = s => document.querySelector(s);
+const certName = id => CERTS.find(c => c.id === id).name;
+
+/* ---------- Build step UIs ---------- */
+function optionButton(item, multi) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "option"; b.dataset.id = item.id;
+  b.innerHTML = (multi ? '<span class="check">✓</span>' : "") + `<strong>${item.name}</strong><span>${item.note}</span>`;
+  return b;
+}
+
+CATEGORIES.forEach(c => {
+  const b = optionButton(c, false);
+  b.onclick = () => {
+    state.cat = c.id;
+    document.querySelectorAll("#categoryOptions .option").forEach(o => o.classList.toggle("selected", o === b));
+    $("#next0").disabled = false;
+  };
+  $("#categoryOptions").appendChild(b);
+});
+
+CERTS.forEach(c => {
+  const b = optionButton(c, true);
+  b.onclick = () => {
+    state.certs.has(c.id) ? state.certs.delete(c.id) : state.certs.add(c.id);
+    b.classList.toggle("selected");
+  };
+  $("#certOptions").appendChild(b);
+});
+
+const LEVELS = ["Ignore", "Low", "Some", "Medium", "High", "Top"];
+PRIORITIES.forEach(p => {
+  const row = document.createElement("div");
+  row.className = "slider-row";
+  row.innerHTML = `<label class="field" for="w-${p.id}" style="margin:0">${p.name}</label>
+    <input type="range" id="w-${p.id}" min="0" max="5" value="${state.weights[p.id]}">
+    <span class="lvl" id="l-${p.id}">${LEVELS[state.weights[p.id]]}</span>`;
+  $("#sliders").appendChild(row);
+  row.querySelector("input").oninput = e => {
+    state.weights[p.id] = +e.target.value;
+    $("#l-" + p.id).textContent = LEVELS[+e.target.value];
+  };
+});
+
+$("#qty").oninput = e => state.qty = Math.max(0, +e.target.value || 0);
+$("#weeks").oninput = e => { state.weeks = +e.target.value; $("#weeksOut").textContent = e.target.value; };
+
+/* ---------- Step navigation ---------- */
+function showStep(n) {
+  state.step = n;
+  document.querySelectorAll(".step").forEach(s => s.classList.toggle("active", +s.dataset.step === n));
+  document.querySelectorAll("#progress span").forEach((s, i) => s.classList.toggle("done", i <= n));
+}
+$("#next0").onclick = () => showStep(1);
+document.querySelectorAll("[data-next]").forEach(b => b.onclick = () => showStep(state.step + 1));
+document.querySelectorAll("[data-back]").forEach(b => b.onclick = () => showStep(state.step - 1));
+
+/* ---------- Matching engine ---------- */
+// 1) Hard constraints are pass/fail.  2) Unverified claims are flagged.  3) Passing suppliers are ranked by weighted soft scores.
+function evaluate(s) {
+  const reasons = [], flags = [];
+  if (s.moq > state.qty) reasons.push(`Minimum order is ${s.moq.toLocaleString()} units; you need ${state.qty.toLocaleString()}.`);
+  if (s.lead > state.weeks) reasons.push(`Typical lead time is ${s.lead} weeks; you need it within ${state.weeks}.`);
+  state.certs.forEach(c => {
+    if (!s.certs[c]) reasons.push(`Not ${certName(c).toLowerCase()}.`);
+    else if (s.certs[c] === "c") flags.push(`${certName(c)} is claimed but not yet verified.`);
+  });
+
+  const sub = {
+    price: (5 - s.price) / 4 * 100,
+    speed: Math.max(0, (8 - s.lead) / 7 * 100),
+    location: Math.max(0, (2200 - s.miles) / 2200 * 100),
+    green: (s.green - 1) / 4 * 100
+  };
+  const w = state.weights;
+  const total = w.price + w.speed + w.location + w.green;
+  const score = total === 0
+    ? (sub.price + sub.speed + sub.location + sub.green) / 4
+    : (sub.price * w.price + sub.speed * w.speed + sub.location * w.location + sub.green * w.green) / total;
+
+  const status = reasons.length ? "excluded" : flags.length ? "flagged" : "qualified";
+  return { ...s, sub, score: status === "excluded" ? 0 : Math.round(score), status, reasons, flags };
+}
+
+function run(animate = true) {
+  const pool = SUPPLIERS.filter(s => s.cat === state.cat);
+  const order = { qualified:0, flagged:1, excluded:2 };
+  state.results = pool.map(evaluate).sort((a, b) => order[a.status] - order[b.status] || b.score - a.score);
+  state.shortlist.forEach(n => { if (!state.results.find(r => r.name === n && r.status !== "excluded")) state.shortlist.delete(n); });
+
+  if (!animate) { renderResults(); return; }
+  document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+  $("#progress").style.display = "none";
+  $("#scanning").classList.add("active");
+  const lines = [
+    `Loaded ${pool.length} ${CATEGORIES.find(c => c.id === state.cat).name.toLowerCase()} suppliers`,
+    `Checked minimum orders against ${state.qty.toLocaleString()} units`,
+    `Checked lead times against ${state.weeks} weeks`,
+    state.certs.size ? `Verified ${state.certs.size} must-have${state.certs.size > 1 ? "s" : ""}` : "No must-haves selected",
+    "Ranked the suppliers that passed"
+  ];
+  $("#scanList").innerHTML = lines.map(l => `<div>${l}</div>`).join("");
+  const items = [...document.querySelectorAll("#scanList div")];
+  items.forEach((el, i) => setTimeout(() => el.classList.add("show"), 250 + i * 280));
+  setTimeout(() => {
+    $("#scanning").classList.remove("active");
+    renderResults();
+  }, 400 + items.length * 280);
+}
+$("#runBtn").onclick = () => run(true);
+
+/* ---------- Results ---------- */
+function renderResults() {
+  $("#results").classList.add("active");
+  const r = state.results;
+  const count = st => r.filter(x => x.status === st).length;
+  const cat = CATEGORIES.find(c => c.id === state.cat).name;
+  const musts = [...state.certs].map(certName).join(", ") || "none";
+  $("#brief").textContent = `${cat} · ${state.qty.toLocaleString()} units · within ${state.weeks} weeks · must-haves: ${musts}`;
+  $("#resultsTitle").textContent = count("qualified") + count("flagged") ? `${count("qualified") + count("flagged")} supplier${count("qualified") + count("flagged") === 1 ? "" : "s"} fit your request` : "No suppliers fit yet";
+
+  const tabs = [["all","All",r.length],["qualified","Qualified",count("qualified")],["flagged","Flagged",count("flagged")],["excluded","Excluded",count("excluded")]];
+  $("#tabs").innerHTML = tabs.map(([id, label, n]) => `<button class="tab ${state.filter === id ? "on" : ""}" data-f="${id}">${label} (${n})</button>`).join("");
+  $("#tabs").querySelectorAll(".tab").forEach(t => t.onclick = () => { state.filter = t.dataset.f; renderResults(); });
+
+  const list = r.filter(x => state.filter === "all" || x.status === state.filter);
+  if (!list.length) {
+    $("#resultList").innerHTML = `<div class="result"><div></div><div class="meta">Nothing in this group. Try another tab or loosen a must-have.</div><div></div></div>`;
+  } else {
+    $("#resultList").innerHTML = list.map(s => {
+      const initials = s.name.split(" ").filter(w => /^[A-Z]/.test(w)).slice(0, 2).map(w => w[0]).join("");
+      const certTags = Object.entries(s.certs).map(([k, v]) => certName(k) + (v === "c" ? " (unverified)" : "")).join(" · ");
+      let body = "";
+      if (s.status === "excluded") {
+        body = s.reasons.map(t => `<div class="reason ex">${t}</div>`).join("") + loosenButtons(s);
+      } else {
+        body = s.flags.map(t => `<div class="reason flag">⚠ ${t}</div>`).join("") +
+          `<div class="breakdown">${PRIORITIES.map(p => `<div class="bd"><label>${p.name}</label><div class="bar"><span data-w="${Math.round(s.sub[p.id])}"></span></div></div>`).join("")}</div>
+           <div class="actions"><button class="btn small star ${state.shortlist.has(s.name) ? "on" : ""}" data-star="${s.name}">${state.shortlist.has(s.name) ? "★ Shortlisted" : "☆ Shortlist"}</button></div>`;
+      }
+      return `<div class="result ${s.status}">
+        <div class="avatar" style="background:${s.status === "excluded" ? "#A9A69F" : s.color}">${initials}</div>
+        <div>
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap"><h3>${s.name}</h3><span class="status st-${s.status}">${s.status[0].toUpperCase() + s.status.slice(1)}</span></div>
+          <div class="meta">${s.loc} · MOQ ${s.moq.toLocaleString()} · ${s.lead}-week lead time</div>
+          <div class="meta" style="font-size:.8rem">${certTags}</div>
+          ${body}
+        </div>
+        <div class="score">${s.status === "excluded" ? '<small>Not ranked</small>' : `<b>${s.score}</b><small>match score</small>`}</div>
+      </div>`;
+    }).join("");
+  }
+
+  requestAnimationFrame(() => document.querySelectorAll(".bar span").forEach(b => b.style.width = b.dataset.w + "%"));
+  document.querySelectorAll("[data-star]").forEach(b => b.onclick = () => toggleStar(b.dataset.star));
+  document.querySelectorAll("[data-loosen]").forEach(b => b.onclick = () => loosen(b.dataset.loosen, b.dataset.val));
+  updateShortlistUI();
+}
+
+// Offer one-click ways to loosen the requirement that excluded a supplier
+function loosenButtons(s) {
+  const btns = [];
+  if (s.moq > state.qty) btns.push(`<button class="btn small" data-loosen="qty" data-val="${s.moq}">Raise my order to ${s.moq.toLocaleString()}</button>`);
+  if (s.lead > state.weeks && s.lead <= 12) btns.push(`<button class="btn small" data-loosen="weeks" data-val="${s.lead}">Allow ${s.lead} weeks</button>`);
+  state.certs.forEach(c => { if (!s.certs[c]) btns.push(`<button class="btn small" data-loosen="cert" data-val="${c}">Drop "${certName(c)}"</button>`); });
+  return btns.length ? `<div class="actions">${btns.join("")}</div>` : "";
+}
+
+function loosen(kind, val) {
+  if (kind === "qty") { state.qty = +val; $("#qty").value = val; }
+  if (kind === "weeks") { state.weeks = +val; $("#weeks").value = val; $("#weeksOut").textContent = val; }
+  if (kind === "cert") {
+    state.certs.delete(val);
+    document.querySelector(`#certOptions .option[data-id="${val}"]`).classList.remove("selected");
+  }
+  run(false);
+  toast("Request updated and suppliers re-screened");
+}
+
+function toggleStar(name) {
+  state.shortlist.has(name) ? state.shortlist.delete(name) : state.shortlist.add(name);
+  renderResults();
+  if ($("#compareDrawer").classList.contains("active")) renderCompare();
+}
+
+function updateShortlistUI() {
+  const n = state.shortlist.size;
+  $("#shortlistNote").textContent = n ? `${n} supplier${n > 1 ? "s" : ""} on your shortlist.` : "Star suppliers to add them to your shortlist.";
+  $("#compareBtn").disabled = n < 2;
+  $("#rfqBtn").disabled = n < 1;
+}
+
+/* ---------- Compare & RFQ ---------- */
+function renderCompare() {
+  const rows = state.results.filter(r => state.shortlist.has(r.name));
+  if (rows.length < 2) { $("#compareDrawer").classList.remove("active"); return; }
+  const best = (key, low) => { const vals = rows.map(r => r[key]); return low ? Math.min(...vals) : Math.max(...vals); };
+  const cell = (r, key, text, low) => r[key] === best(key, low) ? `<td><strong>${text}</strong> ✓</td>` : `<td>${text}</td>`;
+  $("#compareTable").innerHTML =
+    `<tr><th></th>${rows.map(r => `<th>${r.name}</th>`).join("")}</tr>
+     <tr><td>Match score</td>${rows.map(r => cell(r, "score", r.score)).join("")}</tr>
+     <tr><td>Status</td>${rows.map(r => `<td><span class="status st-${r.status}">${r.status}</span></td>`).join("")}</tr>
+     <tr><td>Lead time</td>${rows.map(r => cell(r, "lead", r.lead + " weeks", true)).join("")}</tr>
+     <tr><td>Minimum order</td>${rows.map(r => cell(r, "moq", r.moq.toLocaleString(), true)).join("")}</tr>
+     <tr><td>Distance</td>${rows.map(r => cell(r, "miles", r.miles.toLocaleString() + " mi", true)).join("")}</tr>
+     <tr><td>Price level</td>${rows.map(r => cell(r, "price", "$".repeat(r.price), true)).join("")}</tr>`;
+}
+$("#compareBtn").onclick = () => {
+  $("#rfqDrawer").classList.remove("active");
+  $("#compareDrawer").classList.add("active");
+  renderCompare();
+  $("#compareDrawer").scrollIntoView({ behavior:"smooth", block:"start" });
+};
+
+$("#rfqBtn").onclick = () => {
+  const cat = CATEGORIES.find(c => c.id === state.cat).name.toLowerCase();
+  const musts = [...state.certs].map(c => "  • " + certName(c)).join("\n") || "  • None specified";
+  const to = [...state.shortlist].join(", ");
+  $("#rfqText").value =
+`To: ${to}
+Subject: Request for quote: ${cat}, ${state.qty.toLocaleString()} units
+
+Hello,
+
+We found your company through Sourca and would like a quote for the following:
+
+Category: ${cat}
+Quantity: ${state.qty.toLocaleString()} units
+Needed within: ${state.weeks} weeks of PO
+
+Our must-have requirements:
+${musts}
+
+Please include unit pricing, your minimum order quantity, lead time, and copies of any certifications listed above.
+
+Thank you,
+[Your name]
+[Company]`;
+  $("#compareDrawer").classList.remove("active");
+  $("#rfqDrawer").classList.add("active");
+  $("#rfqDrawer").scrollIntoView({ behavior:"smooth", block:"start" });
+};
+
+$("#copyBtn").onclick = async () => {
+  try { await navigator.clipboard.writeText($("#rfqText").value); toast("Copied to clipboard"); }
+  catch { $("#rfqText").select(); toast("Press Ctrl+C (or ⌘C) to copy"); }
+};
+
+$("#editBtn").onclick = () => {
+  $("#results").classList.remove("active");
+  $("#compareDrawer").classList.remove("active");
+  $("#rfqDrawer").classList.remove("active");
+  $("#progress").style.display = "flex";
+  state.filter = "all";
+  showStep(0);
+};
+
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+showStep(0);
+</script>
+</body>
+</html>

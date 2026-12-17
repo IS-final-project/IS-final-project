@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Sourca loop mark">
+  <!-- Placeholder loop mark. Replace this file with the real Sourca logo (keep the same file name). -->
+  <g fill="none" stroke="#2E4034" stroke-width="11" stroke-linecap="round">
+    <path d="M60 60 C 60 30, 22 30, 22 60 C 22 90, 60 90, 60 60 Z"/>
+    <path d="M60 60 C 60 30, 98 30, 98 60 C 98 90, 60 90, 60 60 Z" stroke="#7E9A84"/>
+  </g>
+</svg>
