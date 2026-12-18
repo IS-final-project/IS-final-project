@@ -21,16 +21,16 @@
   h1, h2, h3, .brand { font-family:"Saira Extra Condensed", "Arial Narrow", sans-serif; text-transform:uppercase; letter-spacing:.5px; font-weight:700; }
   button { font:inherit; cursor:pointer; }
 
-  header.top { display:flex; justify-content:space-between; align-items:center; padding:14px 28px; border-bottom:1px solid var(--line); background:rgba(247,245,240,.94); position:sticky; top:0; z-index:5; backdrop-filter:blur(6px); }
-  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.25rem; letter-spacing:-.04em; text-decoration:none; color:var(--ink); }
-  .brand img { width:28px; height:28px; }
-  .brand small { font-weight:500; font-size:.8rem; letter-spacing:0; color:var(--muted); border-left:1px solid var(--line); padding-left:10px; }
-  .top nav a { margin-left:20px; text-decoration:none; font-weight:500; font-size:.95rem; }
-  .top nav a:hover { color:var(--sage-700); text-decoration:underline; }
+  header.top { display:flex; justify-content:space-between; align-items:center; padding:14px 32px; background:#3D5A45; position:sticky; top:0; z-index:5; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:1.5rem; text-decoration:none; color:#FFFFFF; }
+  .brand img { width:28px; height:28px; filter:brightness(0) invert(1); }
+  .brand small { font-weight:500; font-size:.95rem; color:#E7ECE6; border-left:1px solid rgba(255,255,255,.3); padding-left:10px; }
+  .top nav a { margin-left:24px; text-decoration:none; font-weight:800; font-size:14px; text-transform:uppercase; letter-spacing:1px; color:#E7ECE6; }
+  .top nav a:hover { color:#FFFFFF; text-decoration:underline; }
 
   main { max-width:1080px; margin:0 auto; padding:40px 24px 80px; }
   .intro { display:flex; justify-content:space-between; gap:24px; align-items:end; flex-wrap:wrap; margin-bottom:28px; }
-  .intro h1 { font-size:clamp(2rem,4vw,2.8rem); letter-spacing:-.03em; line-height:1.05; margin:0 0 8px; }
+  .intro h1 { font-size:clamp(2.8rem,5vw,3.5rem); line-height:1.05; margin:0 0 8px; }
   .intro p { margin:0; color:var(--muted); max-width:560px; }
   .eyebrow { font-size:.75rem; font-weight:600; text-transform:uppercase; letter-spacing:.12em; color:var(--sage-700); }
   .demo-tag { font-size:.8rem; background:#fff; border:1px solid var(--line); padding:6px 12px; border-radius:99px; color:var(--muted); }
@@ -235,6 +235,7 @@
         <span class="meta" id="shortlistNote">Star suppliers to add them to your shortlist.</span>
         <div style="display:flex; gap:8px; flex-wrap:wrap">
           <button class="btn small" id="editBtn">Edit request</button>
+          <button class="btn small" id="resetBtn">Start over</button>
           <button class="btn small" id="compareBtn" disabled>Compare shortlist</button>
           <button class="btn small primary" id="rfqBtn" disabled>Draft quote request</button>
         </div>
@@ -271,7 +272,8 @@ const CATEGORIES = [
   { id:"skincare", name:"Skincare & body care", note:"Lotions, serums, cleansers" },
   { id:"food", name:"Food & snacks", note:"Bars, sauces, baked goods" },
   { id:"supplements", name:"Supplements", note:"Capsules, powders, gummies" },
-  { id:"packaging", name:"Packaging", note:"Bottles, jars, pouches, boxes" }
+  { id:"packaging", name:"Packaging", note:"Bottles, jars, pouches, boxes" },
+  { id:"pet", name:"Pet treats", note:"Chews, biscuits, jerky" }
 ];
 
 const CERTS = [
@@ -309,7 +311,11 @@ const SUPPLIERS = [
 
   { name:"Greenfold Packaging", cat:"packaging", loc:"Spokane, WA", miles:700, moq:5000, lead:4, price:3, green:5, color:"#6D8B74", certs:{recyclable:"v", vegan:"v", private:"v"} },
   { name:"Clearline Bottles", cat:"packaging", loc:"Las Vegas, NV", miles:420, moq:10000, lead:2, price:2, green:2, color:"#2E4034", certs:{recyclable:"c", private:"v"} },
-  { name:"Atlas Box & Carton", cat:"packaging", loc:"Chicago, IL", miles:1400, moq:2000, lead:5, price:2, green:4, color:"#B8794F", certs:{recyclable:"v", private:"v"} }
+  { name:"Atlas Box & Carton", cat:"packaging", loc:"Chicago, IL", miles:1400, moq:2000, lead:5, price:2, green:4, color:"#B8794F", certs:{recyclable:"v", private:"v"} },
+
+  { name:"Wasatch Paw Provisions", cat:"pet", loc:"Lehi, UT", miles:40, moq:2000, lead:3, price:3, green:3, color:"#4F6B57", certs:{gmp:"v", private:"v"} },
+  { name:"Big Sky Pet Foods", cat:"pet", loc:"Billings, MT", miles:600, moq:10000, lead:5, price:1, green:2, color:"#B8794F", certs:{gmp:"v", organic:"c"} },
+  { name:"Red Mesa Treat Co.", cat:"pet", loc:"Grand Junction, CO", miles:300, moq:1000, lead:4, price:4, green:5, color:"#6D8B74", certs:{organic:"v", recyclable:"v", private:"v"} }
 ];
 
 /* ---------- State ---------- */
@@ -569,6 +575,36 @@ $("#editBtn").onclick = () => {
   $("#progress").style.display = "flex";
   state.filter = "all";
   showStep(0);
+};
+
+$("#resetBtn").onclick = () => {
+  const DEFAULT_WEIGHTS = { price:3, speed:3, location:2, green:2 };
+  state.cat = null;
+  state.qty = 5000;
+  state.weeks = 6;
+  state.certs.clear();
+  state.weights = { ...DEFAULT_WEIGHTS };
+  state.shortlist.clear();
+  state.results = [];
+  state.filter = "all";
+
+  document.querySelectorAll("#categoryOptions .option, #certOptions .option").forEach(o => o.classList.remove("selected"));
+  $("#next0").disabled = true;
+  $("#qty").value = 5000;
+  $("#weeks").value = 6;
+  $("#weeksOut").textContent = 6;
+  PRIORITIES.forEach(p => {
+    $("#w-" + p.id).value = state.weights[p.id];
+    $("#l-" + p.id).textContent = LEVELS[state.weights[p.id]];
+  });
+  updateShortlistUI();
+
+  $("#results").classList.remove("active");
+  $("#compareDrawer").classList.remove("active");
+  $("#rfqDrawer").classList.remove("active");
+  $("#progress").style.display = "flex";
+  showStep(0);
+  window.scrollTo({ top:0, behavior:"smooth" });
 };
 
 function toast(msg) {

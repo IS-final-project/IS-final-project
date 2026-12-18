@@ -124,6 +124,7 @@ img {
 
 #sidebar h3 {
   margin-top: 0;
+  margin-bottom: 14px;
   font-size: 18px;
   color: #3D5A45;
 }
@@ -158,7 +159,13 @@ img {
 
 .card h2 {
   margin-top: 0;
+  margin-bottom: 16px;
   font-size: 36px;
+}
+
+.card p {
+  margin-top: 0;
+  margin-bottom: 16px;
 }
 
 .caption {
@@ -166,14 +173,21 @@ img {
   color: #6c757d;
   font-style: italic;
   text-align: center;
-  margin-top: 6px;
+  margin-top: 8px;
+  margin-bottom: 20px;
+}
+
+.card img {
+  display: block;
+  margin: 0 auto;
+  border-radius: 6px;
 }
 
 /* Side-by-side text and image */
 .split {
   display: flex;
-  gap: 28px;
-  align-items: center;
+  gap: 32px;
+  align-items: flex-start;
 }
 
 .split > div {
@@ -181,6 +195,11 @@ img {
 }
 
 /* Nested lists */
+ol.stages {
+  margin: 20px 0 0;
+  padding-left: 24px;
+}
+
 ol.stages > li {
   font-weight: 800;
   color: #343a40;
@@ -222,6 +241,8 @@ ol.stages ul {
 }
 
 .tableau-frame {
+  display: flex;
+  justify-content: center;
   width: 100%;
   min-height: 560px;
   overflow-x: auto;
@@ -252,6 +273,10 @@ ol.stages ul {
   text-align: right;
   font-size: 14px;
   margin-top: 16px;
+}
+
+.card .button-row {
+  margin-top: 8px;
 }
 
 #footer {
